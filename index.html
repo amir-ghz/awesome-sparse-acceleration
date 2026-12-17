@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sparse Atlas — Interactive Research Studio (769 Papers)</title>
+  <meta name="description" content="Interactive visual research studio for sparsity in deep learning and computer architecture: 3D 769-paper knowledge constellation, D3 concept graphs, era streamgraphs, venue heatmaps, roofline simulator, deep search workbench, and reading-list curation." />
+  <meta name="author" content="Amir Ghazizadeh Ahsaei" />
+  <meta name="theme-color" content="#090b0f" />
+  <link rel="canonical" href="https://amir-ghz.github.io/awesome-sparse-acceleration/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Sparse Atlas — Interactive Research Studio (769 Papers)" />
+  <meta property="og:description" content="Explore 769 verified sparse-AI and accelerator papers through interactive 3D constellations, D3 concept graphs, venue heatmaps, a live roofline simulator, and a curation studio." />
+  <meta property="og:url" content="https://amir-ghz.github.io/awesome-sparse-acceleration/" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('asa-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', saved === 'light' ? '#f8f9fb' : '#090b0f');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="/awesome-sparse-acceleration/assets/index-CRY8tbkN.js"></script>
+  <link rel="modulepreload" crossorigin href="/awesome-sparse-acceleration/assets/gsap-DdEiTQuA.js">
+  <link rel="modulepreload" crossorigin href="/awesome-sparse-acceleration/assets/three-isDysgKH.js">
+  <link rel="modulepreload" crossorigin href="/awesome-sparse-acceleration/assets/d3-DrC31N38.js">
+  <link rel="stylesheet" crossorigin href="/awesome-sparse-acceleration/assets/index-DYLOM7na.css">
+</head>
+<body>
+  <a class="skip-link" href="#studioMain">Skip to workspace</a>
+
+  <!-- ========================================================= TOP STUDIO BAR -->
+  <header class="studio-bar" id="studioBar">
+    <div class="studio-bar-inner">
+      <button type="button" class="studio-brand" id="brandHomeBtn" aria-label="Sparse Atlas Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="2" y="2" width="4" height="4" rx="1" fill="var(--amber)" />
+            <rect x="8" y="2" width="4" height="4" rx="1" fill="currentColor" opacity="0.14" />
+            <rect x="14" y="2" width="4" height="4" rx="1" fill="var(--teal)" />
+            <rect x="20" y="2" width="2" height="4" rx="0.6" fill="currentColor" opacity="0.12" />
+            <rect x="2" y="8" width="4" height="4" rx="1" fill="currentColor" opacity="0.14" />
+            <rect x="8" y="8" width="4" height="4" rx="1" fill="var(--amber)" />
+            <rect x="14" y="8" width="4" height="4" rx="1" fill="currentColor" opacity="0.14" />
+            <rect x="20" y="8" width="2" height="4" rx="0.6" fill="var(--sky)" />
+            <rect x="2" y="14" width="4" height="4" rx="1" fill="var(--teal)" />
+            <rect x="8" y="14" width="4" height="4" rx="1" fill="currentColor" opacity="0.14" />
+            <rect x="14" y="14" width="4" height="4" rx="1" fill="var(--amber)" />
+            <rect x="20" y="14" width="2" height="4" rx="0.6" fill="currentColor" opacity="0.14" />
+            <rect x="2" y="20" width="4" height="2" rx="0.6" fill="currentColor" opacity="0.12" />
+            <rect x="8" y="20" width="4" height="2" rx="0.6" fill="var(--sky)" />
+            <rect x="14" y="20" width="4" height="2" rx="0.6" fill="currentColor" opacity="0.12" />
+            <rect x="20" y="20" width="2" height="2" rx="0.6" fill="var(--teal)" />
+          </svg>
+        </span>
+        <span class="brand-name">Sparse Atlas</span>
+        <span class="brand-count mono" id="navPaperCount">769</span>
+      </button>
+
+      <nav class="studio-tabs" id="studioTabs" role="tablist" aria-label="Studio workspaces">
+        <button type="button" class="studio-tab is-active" role="tab" aria-selected="true" data-view="start" id="tab-start">
+          <span>Start</span>
+        </button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" data-view="explore" id="tab-explore">
+          <span>Graphs &amp; Plots</span>
+        </button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" data-view="lab" id="tab-lab">
+          <span>Design Lab</span>
+        </button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" data-view="papers" id="tab-papers">
+          <span>Papers</span>
+        </button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" data-view="curate" id="tab-curate">
+          <span>Curate</span>
+          <span class="tab-badge mono" id="curateBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="studio-actions">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Open global search">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" />
+            <path d="M13 13l4 4" stroke-linecap="round" />
+          </svg>
+          <span class="cmd-trigger-text">Search</span>
+          <kbd class="kbd">⌘K</kbd>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+
+        <a class="icon-btn" href="https://github.com/amir-ghz/awesome-sparse-acceleration" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="View GitHub repository">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.35 1.12 2.92.85.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05a9.35 9.35 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49A10.02 10.02 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= MAIN WORKSPACES -->
+  <main id="studioMain" class="studio-main">
+
+    <!-- ==================== VIEW 1: START & 769-PAPER 3D CONSTELLATION ==================== -->
+    <section class="workspace is-active" id="view-start" role="tabpanel" aria-labelledby="tab-start">
+      <div class="start-layout">
+        <!-- Left Rail: Clear Entry & Instant Orientation -->
+        <aside class="start-rail">
+          <div class="start-head">
+            <div class="status-pill mono">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="startStatusMeta">769 VERIFIED PAPERS · 1988–2027 · DEC 2026</span>
+            </div>
+            <h1 class="start-title">Sparse Acceleration Research Studio</h1>
+            <p class="start-sub">
+              An interactive visual atlas spanning pruning theory, sparse attention, N:M &amp; MoE systems, GPU kernels, compilers, and sparse silicon. Hover any node in the 3D constellation or pick a workspace below.
+            </p>
+          </div>
+
+          <!-- Instant Search Bar -->
+          <div class="start-search-wrap">
+            <form class="start-search" id="startSearchForm" role="search">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.5" />
+                <path d="M13 13l4 4" stroke-linecap="round" />
+              </svg>
+              <input
+                type="search"
+                id="startQuickSearch"
+                placeholder="Search 769 papers, venues, concepts..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Quick search across 769 papers"
+              />
+              <button type="submit" class="start-search-go mono">Search →</button>
+            </form>
+            <div class="start-search-suggest" id="startSearchSuggest" hidden></div>
+          </div>
+
+          <!-- 4 Unmistakable Entry Doors -->
+          <div class="entry-doors" id="entryDoors">
+            <button type="button" class="door-card" data-open-view="explore">
+              <div class="door-top">
+                <span class="door-num mono">01</span>
+                <span class="door-tag mono">5 INTERACTIVE D3 PLOTS</span>
+              </div>
+              <strong>Graphs, Plots &amp; Heatmaps</strong>
+              <span>Concept force network, 40-year streamgraph, Venue×Domain heatmap, frontier treemap &amp; 769-dot landscape.</span>
+            </button>
+
+            <button type="button" class="door-card" data-open-view="lab">
+              <div class="door-top">
+                <span class="door-num mono">02</span>
+                <span class="door-tag mono">ROOFLINE + CURRICULUM</span>
+              </div>
+              <strong>Learn &amp; Engineer Lab</strong>
+              <span>Simulate sparsity vs. dense rooflines, metadata overhead, 2:4/CSR/Block layouts &amp; guided reading tracks.</span>
+            </button>
+
+            <button type="button" class="door-card" data-open-view="papers">
+              <div class="door-top">
+                <span class="door-num mono">03</span>
+                <span class="door-tag mono">769 PAPERS · 67 BUCKETS</span>
+              </div>
+              <strong>2-Pane Paper Workbench</strong>
+              <span>Instant multi-facet filtering by mechanism tree, concept, venue, year &amp; official code artifacts.</span>
+            </button>
+
+            <button type="button" class="door-card" data-open-view="curate">
+              <div class="door-top">
+                <span class="door-num mono">04</span>
+                <span class="door-tag mono">STACK · NOTES · BIBTEX</span>
+              </div>
+              <strong>Curate &amp; Export Stack</strong>
+              <span>Pin papers across any chart, compare mechanisms side-by-side, add notes &amp; export .bib / .md / .csv.</span>
+            </button>
+          </div>
+
+          <!-- Compact Corpus Telemetry & Maintainer Strip -->
+          <div class="start-footer-strip">
+            <div class="mini-kpis mono">
+              <span><strong id="kpiTotal">769</strong> entries</span>
+              <span><strong id="kpiFrontier">269</strong> 2025–27</span>
+              <span><strong id="kpiCode">389</strong> w/ code</span>
+              <span><strong>20</strong> concepts</span>
+            </div>
+            <div class="start-author">
+              <span>Maintained by <a href="https://amir-ghz.github.io" target="_blank" rel="noopener noreferrer">Amir Ghazizadeh</a> (UCF Zheng Lab) · CC0</span>
+              <button type="button" class="link-btn mono" id="openCiteBtn">Cite BibTeX</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Dominant Stage: Live 769-Paper 3D Knowledge Constellation -->
+        <div class="constellation-stage" id="constellationStage">
+          <div class="stage-hud stage-hud-top">
+            <div class="hud-group" id="constellationLayouts" role="tablist" aria-label="3D constellation layout">
+              <button type="button" class="hud-pill is-active" role="tab" aria-selected="true" data-layout="clusters">Concept Clusters</button>
+              <button type="button" class="hud-pill" role="tab" aria-selected="false" data-layout="helix">Timeline 1988→2027</button>
+              <button type="button" class="hud-pill" role="tab" aria-selected="false" data-layout="bridge">Hardware vs. ML Split</button>
+            </div>
+
+            <div class="hud-group">
+              <div class="hud-filters" id="constellationFilters" role="group" aria-label="3D highlight filter">
+                <button type="button" class="hud-chip is-active" data-cfilter="all">All 769</button>
+                <button type="button" class="hud-chip" data-cfilter="frontier">2025–27</button>
+                <button type="button" class="hud-chip" data-cfilter="code">Has Code</button>
+                <button type="button" class="hud-chip" data-cfilter="hardware">Silicon</button>
+                <button type="button" class="hud-chip" data-cfilter="ml">ML &amp; Attn</button>
+              </div>
+              <button type="button" class="hud-btn mono" id="constellationResetBtn" title="Reset 3D view">Reset</button>
+              <button type="button" class="hud-btn mono" id="constellationPauseBtn" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+
+          <div class="constellation-canvas-wrap">
+            <canvas id="constellationCanvas" aria-label="Interactive 3D constellation of all 769 sparse acceleration papers"></canvas>
+            <div id="constellationFallback" class="constellation-fallback" hidden></div>
+
+            <!-- Live Hover Telemetry Card -->
+            <div class="node-tooltip" id="constellationTooltip" hidden></div>
+
+            <!-- Bottom-left hint -->
+            <div class="stage-hint mono" id="constellationHint">
+              <span>Hover any of 769 nodes · Click to inspect · Drag to orbit · Scroll to zoom</span>
+            </div>
+          </div>
+
+          <!-- Clickable 11-Domain Color Legend Bar -->
+          <div class="stage-legend" id="constellationLegend" aria-label="Domain color legend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GRAPHS & PLOTS (5 INTERACTIVE D3 VIZ + LIVE FEED) ==================== -->
+    <section class="workspace" id="view-explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+      <div id="exploreMount" class="workspace-mount"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: LEARN & ENGINEER DESIGN LAB ==================== -->
+    <section class="workspace" id="view-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+      <div id="labMount" class="workspace-mount"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: 2-PANE PAPERS WORKBENCH ==================== -->
+    <section class="workspace" id="view-papers" role="tabpanel" aria-labelledby="tab-papers" hidden>
+      <div id="papersMount" class="workspace-mount"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: CURATE & CREATE STUDIO ==================== -->
+    <section class="workspace" id="view-curate" role="tabpanel" aria-labelledby="tab-curate" hidden>
+      <div id="curateMount" class="workspace-mount"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================= PAPER INSPECTOR DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="paper-drawer" id="paperDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div class="drawer-breadcrumb mono" id="drawerBreadcrumb"></div>
+      <button type="button" class="icon-btn" id="drawerCloseBtn" aria-label="Close paper inspector">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- ========================================================= COMMAND PALETTE -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden></div>
+  <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick search command palette" hidden>
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="8.5" cy="8.5" r="5.5" />
+        <path d="M13 13l4 4" stroke-linecap="round" />
+      </svg>
+      <input type="text" id="cmdInput" placeholder="Jump to any paper, concept, venue, workspace, or action..." autocomplete="off" spellcheck="false" />
+      <kbd class="kbd" id="cmdEscBtn">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults" role="listbox"></div>
+    <div class="cmd-footer mono">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> Navigate</span>
+      <span><kbd class="kbd">↵</kbd> Open / Filter</span>
+      <span><kbd class="kbd">ESC</kbd> Close</span>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>
