@@ -4,6 +4,14 @@
 
 **Why sparsity works, and the silicon that cashes it in.**
 
+<p>
+  <a href="https://amir-ghz.github.io/awesome-sparse-acceleration/">
+    <img src="https://img.shields.io/badge/Explore_Interactive_Website_%E2%86%92-e2a148?style=for-the-badge&logo=bookstack&logoColor=0b0d10" alt="Explore Interactive Website" height="36" />
+  </a>
+  <br />
+  <sub>Searchable 769-paper atlas · 3D sparse tensor lab · interactive taxonomy · instant BibTeX &amp; lineage</sub>
+</p>
+
 A curated reading list on sparsity in deep learning: pruning theory, sparse attention,
 N:M and structured sparsity, LLM and KV-cache sparsity, mixture-of-experts, sparse
 matrix accelerators, SpMM and SpGEMM dataflows, GNN hardware, sparse GPU kernels,
@@ -14,10 +22,12 @@ Maintained by **Amir Ghazizadeh** — Ph.D. candidate in Computer Engineering,
 University of Central Florida. I build sparse accelerators, CUDA graph kernels,
 and efficient GNN/LLM systems.
 
-**[→ amir-ghz.github.io](https://amir-ghz.github.io)** &nbsp;·&nbsp;
+**[→ Interactive Atlas](https://amir-ghz.github.io/awesome-sparse-acceleration/)** &nbsp;·&nbsp;
+[amir-ghz.github.io](https://amir-ghz.github.io) &nbsp;·&nbsp;
 [Google Scholar](https://scholar.google.com/citations?user=t_zFY7AAAAAJ&hl=en) &nbsp;·&nbsp;
 [GitHub](https://github.com/amir-ghz)
 
+[![Website](https://img.shields.io/badge/website-interactive_atlas-34c6b4.svg?style=flat-square)](https://amir-ghz.github.io/awesome-sparse-acceleration/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-2ea44f.svg?style=flat-square)](#contributing)
 [![License: CC0-1.0](https://img.shields.io/badge/license-CC0--1.0-lightgrey.svg?style=flat-square)](#license)
 ![Entries](https://img.shields.io/badge/entries-769-blue.svg?style=flat-square)
